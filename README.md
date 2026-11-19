@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://forexnewsradar.com">
-    <img src="./docs/assets/banner-hero.png" alt="ForexNewsRadar — 18-Pair FX & Gold Macro Radar & Prop-Firm VETO Shield" width="100%" />
+    <img src="./docs/assets/banner-hero.png" alt="ForexNewsRadar: 18-Pair FX & Gold Macro Radar and Prop-Firm VETO Shield" width="100%" />
   </a>
 
   <br />
@@ -14,11 +14,12 @@
   </p>
 
   <p>
-    <a href="https://registry.modelcontextprotocol.io/?q=com.forexnewsradar"><img src="https://img.shields.io/badge/Official_MCP_Registry-com.forexnewsradar%2Fmcp-0F172A?style=for-the-badge&logo=modelcontextprotocol&logoColor=10B981" alt="Official MCP Registry" /></a>
-    <a href="https://forexnewsradar.com/.well-known/mcp.json"><img src="https://img.shields.io/badge/MCP_Spec-2026--07--28_HTTP-111827?style=for-the-badge&logoColor=38BDF8" alt="MCP 2026-07-28" /></a>
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-111827?style=for-the-badge&logoColor=F59E0B" alt="MIT License" /></a>
-    <a href="./SECURITY.md"><img src="https://img.shields.io/badge/Security-100%25_Read--Only-111827?style=for-the-badge&logoColor=10B981" alt="Read-Only Security" /></a>
-    <a href="./mt5/ForexNewsRadar_PropShield.mq5"><img src="https://img.shields.io/badge/MetaTrader_5-Zero--DLL_MQL5-111827?style=for-the-badge&logoColor=F59E0B" alt="Zero-DLL MQL5" /></a>
+    <a href="https://github.com/ForexNewsRadar/forexnewsradar-mcp/actions/workflows/ci.yml"><img src="https://github.com/ForexNewsRadar/forexnewsradar-mcp/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+    <a href="https://registry.modelcontextprotocol.io/?q=com.forexnewsradar"><img src="https://img.shields.io/badge/MCP_Registry-com.forexnewsradar%2Fmcp-111827?style=flat-square&logo=modelcontextprotocol&logoColor=10B981" alt="Official MCP Registry" /></a>
+    <a href="https://forexnewsradar.com/.well-known/mcp.json"><img src="https://img.shields.io/badge/MCP-2026--07--28_HTTP-111827?style=flat-square&logoColor=38BDF8" alt="MCP 2026-07-28" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-111827?style=flat-square&logoColor=F59E0B" alt="MIT License" /></a>
+    <a href="./SECURITY.md"><img src="https://img.shields.io/badge/Security-100%25_Read--Only-111827?style=flat-square&logoColor=10B981" alt="Read-Only Security" /></a>
+    <a href="./mt5/ForexNewsRadar_PropShield.mq5"><img src="https://img.shields.io/badge/MetaTrader_5-Zero--DLL_MQL5-111827?style=flat-square&logoColor=F59E0B" alt="Zero-DLL MQL5" /></a>
   </p>
 
   <p>
@@ -73,19 +74,20 @@ flowchart LR
 
 ```text
 .
-├── package.json                        # Zero-dependency Node.js >=18.17 package & npx CLI bin
-├── server.json                         # Official MCP Registry manifest (com.forexnewsradar/mcp)
-├── glama.json                          # Glama MCP directory ownership manifest
-├── SECURITY.md                         # Security policy, read-only guarantees & disclosure contact
+├── .github/workflows/ci.yml    # Automated JS, JSON, MQL5 & asset CI
+├── package.json                # Zero-dep Node >=18.17 pkg & npx bin
+├── server.json                 # Official MCP Registry manifest
+├── glama.json                  # Glama directory maintainer manifest
+├── smithery.yaml               # Remote HTTP config schema
+├── SECURITY.md                 # Security policy & disclosure email
+├── CONTRIBUTING.md             # Contribution & PR guidelines
 ├── bridge/
-│   └── fnr-mcp-bridge.mjs              # Zero-dependency Node.js Stdio -> Streamable HTTP bridge
+│   └── fnr-mcp-bridge.mjs      # Hardened Stdio -> HTTP MCP bridge
 ├── mt5/
-│   ├── ForexNewsRadar_PropShield.mq5   # Zero-DLL single-chart MT5 Master Hub EA + HUD + RAM bus
-│   └── ForexNewsRadar.mqh              # Drop-in MQL5 header (RAM bus reader + 18-slot WebRequest fallback)
-├── docs/
-│   └── assets/                         # Terminal, MCP & MT5 visual references
-├── .gitignore
-└── LICENSE                             # MIT License
+│   ├── ForexNewsRadar_PropShield.mq5  # Zero-DLL Master Hub EA
+│   └── ForexNewsRadar.mqh             # Hybrid RAM/WebRequest header
+├── docs/assets/                # Dark/Light UI, MCP & MT5 visuals
+└── LICENSE                     # MIT License
 ```
 
 ---
@@ -104,7 +106,7 @@ flowchart LR
 | **Production Endpoint** | `https://forexnewsradar.com/mcp` |
 | **Protocol Compatibility** | `2026-07-28` (`SEP-2575` `server/discover` + `SEP-2549` caching), `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` |
 | **Discovery Metadata** | [`/.well-known/mcp.json`](https://forexnewsradar.com/.well-known/mcp.json) (RFC 8615) &nbsp;&bull;&nbsp; [`/.well-known/oauth-protected-resource`](https://forexnewsradar.com/.well-known/oauth-protected-resource) (RFC 9728) |
-| **Authentication** | `Authorization: Bearer <FNR_API_KEY>` (fixed-term pass from [`forexnewsradar.com`](https://forexnewsradar.com/?mcp=1), zero auto-renewal; `EURUSD` REST & discovery endpoints require no key) |
+| **Authentication** | `Authorization: Bearer <FNR_API_KEY>` (fixed-term pass from [`forexnewsradar.com/?mcp=1`](https://forexnewsradar.com/?mcp=1), zero auto-renewal; `EURUSD` REST & discovery endpoints require no key) |
 
 ### Claude Code (1-Line CLI)
 
@@ -175,11 +177,11 @@ All five tools enforce an `Object.hasOwn` parameter allowlist (failing closed on
 
 <p align="center">
   <a href="https://forexnewsradar.com/solutions/prop-firm-news-rule-mt5-ea">
-    <img src="./docs/assets/mt5-propshield.png" alt="ForexNewsRadar Zero-DLL MQL5 PropShield & 250-Byte Compact API" width="100%" />
+    <img src="./docs/assets/mt5-propshield.png" alt="ForexNewsRadar Zero-DLL MQL5 PropShield & Hybrid RAM Bus" width="100%" />
   </a>
 </p>
 
-[`mt5/ForexNewsRadar_PropShield.mq5`](./mt5/ForexNewsRadar_PropShield.mq5) eliminates the silent empty `CalendarValueHistory()` / `MqlCalendarValue` fail-open bug on white-label prop-firm servers with zero DLLs:
+[`mt5/ForexNewsRadar_PropShield.mq5`](./mt5/ForexNewsRadar_PropShield.mq5) eliminates the silent empty `CalendarValueHistory()` / `MqlCalendarValue` fail-open bug on white-label prop-firm servers with zero DLLs (direct download also attached under [Releases `v4.6.5`](https://github.com/ForexNewsRadar/forexnewsradar-mcp/releases/tag/v4.6.5)):
 
 1. Attach `ForexNewsRadar_PropShield.mq5` to **one chart** (for example `EURUSD`).
 2. Whitelist `https://forexnewsradar.com` in `Tools -> Options -> Expert Advisors -> Allow WebRequest for listed URL`.
@@ -264,4 +266,4 @@ See [`SECURITY.md`](./SECURITY.md) for the full disclosure policy:
 ### Flagship Live Pair Pages & Community
 - **Live Instrument Telemetry:** [EUR/USD](https://forexnewsradar.com/pairs/eurusd) &nbsp;&bull;&nbsp; [XAU/USD (Gold)](https://forexnewsradar.com/pairs/xauusd) &nbsp;&bull;&nbsp; [XAG/USD (Silver)](https://forexnewsradar.com/pairs/xagusd) &nbsp;&bull;&nbsp; [GBP/USD](https://forexnewsradar.com/pairs/gbpusd) &nbsp;&bull;&nbsp; [USD/JPY](https://forexnewsradar.com/pairs/usdjpy) &nbsp;&bull;&nbsp; [GBP/JPY](https://forexnewsradar.com/pairs/gbpjpy)
 - **Engineering Deep Dive (Dev.to):** [Why MT5 `CalendarValueHistory()` Fails Prop-Firm News Rules](https://dev.to/forexnewsradar/why-mt5-calendarvaluehistory-fails-prop-firm-news-rules-and-how-to-build-a-fail-closed-gate-4o69)
-- **Community & Updates:** [X `@ForexNewsRadarX`](https://x.com/ForexNewsRadarX) &nbsp;&bull;&nbsp; [Reddit `r/ForexNewsRadar`](https://www.reddit.com/r/ForexNewsRadar) &nbsp;&bull;&nbsp; [MQL5 Profile](https://www.mql5.com/en/users/forexnewsradar)
+- **Community & Updates:** [X `@ForexNewsRadarX`](https://x.com/ForexNewsRadarX) &nbsp;&bull;&nbsp; [Reddit `r/ForexNewsRadar`](https://reddit.com/r/ForexNewsRadar) &nbsp;&bull;&nbsp; [MQL5 Profile](https://www.mql5.com/en/users/forexnewsradar)
