@@ -1,0 +1,13 @@
+startCommand:
+  type: http
+  url: https://forexnewsradar.com/mcp
+  configSchema:
+    type: object
+    required:
+      - fnrApiKey
+    properties:
+      fnrApiKey:
+        type: string
+        description: "Active ForexNewsRadar API key (fnr_live_...) from https://forexnewsradar.com/?mcp=1"
+        x-from:
+          header: "X-API-Key"
