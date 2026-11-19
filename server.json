@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.forexnewsradar/mcp",
+  "title": "ForexNewsRadar — FX & Gold Macro Signals + Prop VETO",
+  "description": "Live 18-pair FX & Gold macro sigma surprises, T-5m prop-firm news blackouts & Whipsaw VETO gates.",
+  "version": "4.6.5",
+  "websiteUrl": "https://forexnewsradar.com",
+  "repository": {
+    "url": "https://github.com/ForexNewsRadar/forexnewsradar-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://forexnewsradar.com/icon.jpg",
+      "mimeType": "image/jpeg",
+      "sizes": ["160x160"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://forexnewsradar.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer authentication with your active FNR_API_KEY from https://forexnewsradar.com",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {fnr_api_key}",
+          "variables": {
+            "fnr_api_key": {
+              "description": "ForexNewsRadar API Key (fnr_live_... — get pass at https://forexnewsradar.com/?unlock=ALL)",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "fnr_live_paste_your_token_here"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
