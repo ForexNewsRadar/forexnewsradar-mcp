@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax-check zero-dependency MCP Stdio bridge
+        run: node --check bridge/fnr-mcp-bridge.mjs
+
+      - name: Validate manifests, MQL5 Zero-DLL invariants & README visual assets
+        run: |
+          node -e '
+            const fs = require("fs");
+            for (const f of ["package.json", "server.json", "glama.json"]) {
+              const obj = JSON.parse(fs.readFileSync(f, "utf8"));
+              if (!obj || typeof obj !== "object") throw new Error("Invalid JSON: " + f);
+            }
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            if (!fs.existsSync(pkg.bin["forexnewsradar-mcp"])) throw new Error("Missing bin target");
+
+            for (const f of ["mt5/ForexNewsRadar_PropShield.mq5", "mt5/ForexNewsRadar.mqh"]) {
+              const src = fs.readFileSync(f, "utf8");
+              if (/^\s*#import\b/m.test(src)) throw new Error("Forbidden DLL #import found in " + f);
+              if (!src.includes("MQL_TESTER")) throw new Error("Missing MQL_TESTER guard in " + f);
+              if (!src.includes("FNR_HEARTBEAT_TS")) throw new Error("Missing FNR_HEARTBEAT_TS in " + f);
+            }
+
+            const readme = fs.readFileSync("README.md", "utf8");
+            const refs = [...readme.matchAll(/\.\/docs\/assets\/[A-Za-z0-9._-]+/g)].map(m => m[0]);
+            if (refs.length === 0) throw new Error("No local docs/assets references found in README.md");
+            for (const r of new Set(refs)) {
+              if (!fs.existsSync(r)) throw new Error("Missing asset referenced in README.md: " + r);
+            }
+            console.log("ALL CI CHECKS PASSED:", { manifests: 3, mql5: 2, assets: new Set(refs).size });
+          '
