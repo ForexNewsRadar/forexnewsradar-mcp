@@ -20,10 +20,12 @@
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-111827?style=flat-square&logoColor=F59E0B" alt="MIT License" /></a>
     <a href="./SECURITY.md"><img src="https://img.shields.io/badge/Security-100%25_Read--Only-111827?style=flat-square&logoColor=10B981" alt="Read-Only Security" /></a>
     <a href="./mt5/ForexNewsRadar_PropShield.mq5"><img src="https://img.shields.io/badge/MetaTrader_5-Zero--DLL_MQL5-111827?style=flat-square&logoColor=F59E0B" alt="Zero-DLL MQL5" /></a>
+<a href="https://glama.ai/mcp/servers/ForexNewsRadar/forexnewsradar-mcp"><img src="https://glama.ai/mcp/servers/ForexNewsRadar/forexnewsradar-mcp/badges/score.svg" alt="Glama MCP Server" /></a>
   </p>
 
   <p>
-    <a href="https://forexnewsradar.com">Live Terminal</a> &nbsp;&bull;&nbsp;
+    <a href="https://forexnewsradar.com/trial">7-Day Free Trial</a> &nbsp;&bull;&nbsp;
+<a href="https://forexnewsradar.com">Live Terminal</a> &nbsp;&bull;&nbsp;
     <a href="https://forexnewsradar.com/?mcp=1">MCP Setup</a> &nbsp;&bull;&nbsp;
     <a href="https://forexnewsradar.com/solutions">Engineering Playbooks</a> &nbsp;&bull;&nbsp;
     <a href="https://forexnewsradar.com/guides">Video Academy</a> &nbsp;&bull;&nbsp;
