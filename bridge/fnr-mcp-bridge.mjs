@@ -23,6 +23,7 @@ const ENV_PATH = path.join(ROOT, '.env');
 const MAX_BUFFER_BYTES = 256 * 1024;
 const FETCH_TIMEOUT_MS = 15_000;
 const TOKEN_FORMAT_RE = /^fnr_live_[0-9a-f]{48}$/;
+const PLACEHOLDER_KEY_RE = /^(?:fnr_dummy_[a-z0-9_-]*|\$\{FNR_API_KEY\}|<FNR_API_KEY>|dummy|placeholder|your[_-]?fnr[_-]?api[_-]?key|your[_-]?api[_-]?key|test(?:[_-]?key)?|demo|example|changeme|none|null|undefined)$/i;
 
 process.stdout.on('error', (err) => {
   if (err && err.code === 'EPIPE') process.exit(0);
@@ -138,7 +139,8 @@ async function forwardJsonRpcFrame(rawJson, useContentLength) {
     return;
   }
 
-  if (!TOKEN_FORMAT_RE.test(API_KEY)) {
+  const effectiveKey = PLACEHOLDER_KEY_RE.test(API_KEY) ? '' : API_KEY;
+  if (effectiveKey && !TOKEN_FORMAT_RE.test(effectiveKey)) {
     if (!silent) {
       writeStdioMessage(
         {
@@ -147,7 +149,7 @@ async function forwardJsonRpcFrame(rawJson, useContentLength) {
           error: {
             code: -32001,
             message:
-              'Missing or invalid FNR_API_KEY (expected fnr_live_<48hex>). Set FNR_API_KEY in environment or unlock at https://forexnewsradar.com/?unlock=ALL',
+              'Invalid FNR_API_KEY (expected fnr_live_<48hex>). Leave FNR_API_KEY unset for free live EUR/USD, or unlock all 18 pairs at https://forexnewsradar.com/trial',
           },
         },
         useContentLength
@@ -159,8 +161,10 @@ async function forwardJsonRpcFrame(rawJson, useContentLength) {
   const headers = {
     'Content-Type': 'application/json',
     Accept: 'application/json, text/event-stream',
-    Authorization: `Bearer ${API_KEY}`,
   };
+  if (effectiveKey) {
+    headers.Authorization = `Bearer ${effectiveKey}`;
+  }
 
   if (!Array.isArray(parsed) && parsed && typeof parsed === 'object') {
     const metaVer = parsed.params?._meta?.['io.modelcontextprotocol/protocolVersion'];
