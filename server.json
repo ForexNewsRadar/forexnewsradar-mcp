@@ -1,14 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.forexnewsradar/mcp",
-  "title": "ForexNewsRadar — FX & Gold Macro Signals + Prop VETO",
-  "description": "Live 18-pair FX & Gold macro sigma surprises, T-5m prop-firm news blackouts & Whipsaw VETO gates.",
-  "version": "4.6.5",
+  "title": "ForexNewsRadar — FX & Gold Macro Impulse & VETO Shield",
+  "description": "Free live EUR/USD (no key) + 7-day free trial (/trial) for Gold & 18-pair FX impulses & VETO.",
+  "version": "4.6.8",
   "websiteUrl": "https://forexnewsradar.com",
-  "repository": {
-    "url": "https://github.com/ForexNewsRadar/forexnewsradar-mcp",
-    "source": "github"
-  },
   "icons": [
     {
       "src": "https://forexnewsradar.com/icon.jpg",
@@ -23,14 +19,14 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer authentication with your active FNR_API_KEY from https://forexnewsradar.com",
-          "isRequired": true,
+          "description": "Optional for free live EUR/USD (30 req/min); for Gold (XAUUSD) & all 18 pairs (240 req/min) send exact header value \"Bearer fnr_live_...\" using a key from the 7-day free trial (email only, no card): https://forexnewsradar.com/trial",
+          "isRequired": false,
           "isSecret": true,
           "value": "Bearer {fnr_api_key}",
           "variables": {
             "fnr_api_key": {
-              "description": "ForexNewsRadar API Key (fnr_live_... — get pass at https://forexnewsradar.com/?unlock=ALL)",
-              "isRequired": true,
+              "description": "Optional ForexNewsRadar API Key (fnr_live_...) — start a 7-day free trial for Gold (XAUUSD) & all 18 pairs (email only, no card) at https://forexnewsradar.com/trial",
+              "isRequired": false,
               "isSecret": true,
               "placeholder": "fnr_live_paste_your_token_here"
             }
