@@ -31,7 +31,7 @@
     <a href="https://forexnewsradar.com/solutions">Engineering Playbooks</a> &nbsp;&bull;&nbsp;
     <a href="https://forexnewsradar.com/guides">Video Academy</a> &nbsp;&bull;&nbsp;
     <a href="https://forexnewsradar.com/openapi.json">OpenAPI 3.1</a> &nbsp;&bull;&nbsp;
-    <a href="https://forexnewsradar.com/llms.txt">llms.txt</a>
+    <a href="https://forexnewsradar.com/llms.txt">llms.txt</a> &nbsp;&bull;&nbsp;<a href="https://status.forexnewsradar.com">Live Status</a>
   </p>
 </div>
 
@@ -39,7 +39,7 @@
 
 ## Overview
 
-**[ForexNewsRadar](https://forexnewsradar.com)** delivers **post-news directional predictions (`BUY` / `SELL` / `NEUTRAL`)** and **4 post-release `VETO` shields** (`Whipsaw`, `Collision`, `Foreign Noise`, `Toxic Window`) across **18 FX majors, JPY crosses, Gold (`XAUUSD`), and Silver (`XAGUSD`)** using per-pair Gradient-Boosted Decision Tree (GBM) models evaluated on unrevised first-print macro releases and post-print microstructure—with a strict **prop-firm `T-5m` pre/post-news compliance shield** (**FTMO**, **FundingPips**, **The5ers**) built in as a bonus.
+**[ForexNewsRadar](https://forexnewsradar.com)** delivers **post-news directional predictions (`BUY` / `SELL` / `NEUTRAL`)** and **4 post-release `VETO` shields** (`Whipsaw`, `Collision`, `Foreign Noise`, `Toxic Window`) across **18 FX majors, JPY crosses, Gold (`XAUUSD`), and Silver (`XAGUSD`)** using per-pair Gradient-Boosted Decision Tree models evaluated on unrevised first-print macro releases and post-print microstructure—with a strict **prop-firm `T-5m` pre/post-news compliance shield** (**FTMO**, **FundingPips**, **The5ers**) built in as a bonus.
 
 - **Free Forever on `EUR/USD`:** Live REST API, Remote MCP, and Stdio bridge work on `EUR/USD` with **no API key**.
 - **7-Day Free Trial (All 18 Pairs):** Unlock Gold (`XAUUSD`), Silver (`XAGUSD`), and all 18 FX pairs at **[`forexnewsradar.com/trial`](https://forexnewsradar.com/trial)** — email only, no card, expires automatically.
