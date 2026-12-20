@@ -1,10 +1,15 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.forexnewsradar/mcp",
-  "title": "ForexNewsRadar — FX & Gold Macro Impulse & VETO Shield",
-  "description": "Free live EUR/USD (no key) + 7-day free trial (/trial) for Gold & 18-pair FX impulses & VETO.",
-  "version": "4.6.8",
+  "title": "ForexNewsRadar: Live FX & Gold Post-News Verdicts and VETO Gate",
+  "description": "Live BUY/SELL/STAY OUT macro verdicts & VETO shields for Gold & 18 FX pairs. Free EUR/USD + /trial.",
+  "version": "4.6.9",
   "websiteUrl": "https://forexnewsradar.com",
+  "repository": {
+    "url": "https://github.com/ForexNewsRadar/forexnewsradar-mcp",
+    "source": "github",
+    "id": "1464437722"
+  },
   "icons": [
     {
       "src": "https://forexnewsradar.com/icon.jpg",
@@ -19,13 +24,13 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional for free live EUR/USD (30 req/min); for Gold (XAUUSD) & all 18 pairs (240 req/min) send exact header value \"Bearer fnr_live_...\" using a key from the 7-day free trial (email only, no card): https://forexnewsradar.com/trial",
+          "description": "Leave unset for free live EUR/USD (30 req/min). To unlock Gold (XAUUSD), Silver (XAGUSD), and all 18 FX pairs at 240 req/min, send \"Bearer fnr_live_...\" from a free 7-day no-card trial (https://forexnewsradar.com/trial) or a one-time $9/$29 pass.",
           "isRequired": false,
           "isSecret": true,
           "value": "Bearer {fnr_api_key}",
           "variables": {
             "fnr_api_key": {
-              "description": "Optional ForexNewsRadar API Key (fnr_live_...) — start a 7-day free trial for Gold (XAUUSD) & all 18 pairs (email only, no card) at https://forexnewsradar.com/trial",
+              "description": "Optional API key (sent as \"Bearer fnr_live_...\"). Leave blank for free keyless EUR/USD, or unlock Gold and all 18 pairs free for 7 days (email only, no card, auto-expires) at https://forexnewsradar.com/trial.",
               "isRequired": false,
               "isSecret": true,
               "placeholder": "fnr_live_paste_your_token_here"
