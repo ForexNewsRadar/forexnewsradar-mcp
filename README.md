@@ -1,116 +1,55 @@
-<div align="center">
-  <a href="https://forexnewsradar.com">
-    <img src="./docs/assets/banner-hero.png" alt="ForexNewsRadar: Post-News BUY/SELL Direction Predictions & Whipsaw VETO for 18 FX & Gold Pairs" width="100%" />
-  </a>
+# ForexNewsRadar MCP Server
 
-  <br />
-  <br />
+[![MCP Check 100/100 Grade A](https://img.shields.io/badge/MCP_Check-100%2F100_Grade_A-1F6B43)](https://mcp.nischaldhakal.com.np/api/servers?q=forexnewsradar)
+[![mcpwatch.io 97/100 Grade A](https://img.shields.io/badge/mcpwatch.io-97%2F100_Grade_A-1F6B43)](https://www.mcpwatch.io/s/com-forexnewsradar-mcp-a700dc2e)
+[![Transport Streamable HTTP](https://img.shields.io/badge/Transport-Streamable_HTTP-100F0D)](https://forexnewsradar.com/.well-known/mcp.json)
+[![Tools 5 Read-Only](https://img.shields.io/badge/Tools-5_Read--Only-100F0D)](#tools-resources--prompts)
+[![Uptime Status](https://img.shields.io/badge/Status-Public_Uptime-1F6B43)](https://status.forexnewsradar.com)
 
-  <h1>ForexNewsRadar MCP Server &amp; Zero-DLL MT5 SDK</h1>
+**ForexNewsRadar MCP (`https://forexnewsradar.com/mcp`)** is a stateless, read-only Streamable HTTP server that gives AI trading agents, coding assistants, and execution bots **post-release `BUY`, `SELL`, or `STAY OUT` macro verdicts** and **prop-firm `VETO` shields** across Gold (`XAU/USD`), Silver (`XAG/USD`), and 16 FX pairs.
 
-  <p>
-    <strong>Post-News <code>BUY</code> / <code>SELL</code> Direction Predictions &amp; Whipsaw <code>VETO</code> Across 18 FX &amp; Gold Pairs<br />
-    Official Remote MCP Server (<code>com.forexnewsradar/mcp</code>), Keyless Stdio Bridge &amp; Zero-DLL MQL5 SDK (built-in <code>T-5m</code> Prop Shield)</strong>
-  </p>
-
-  <p>
-    <a href="https://github.com/ForexNewsRadar/forexnewsradar-mcp/actions/workflows/ci.yml"><img src="https://github.com/ForexNewsRadar/forexnewsradar-mcp/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-    <a href="https://forexnewsradar.com/trial"><img src="https://img.shields.io/badge/7--Day_Free_Trial-All_18_Pairs_%C2%B7_No_Card-C2994A?style=flat-square&logoColor=1D1B17" alt="7-Day Free Trial" /></a>
-    <a href="https://registry.modelcontextprotocol.io/?q=com.forexnewsradar"><img src="https://img.shields.io/badge/MCP_Registry-com.forexnewsradar%2Fmcp-1D1B17?style=flat-square&logo=modelcontextprotocol&logoColor=1F6B43" alt="Official MCP Registry" /></a>
-    <a href="https://forexnewsradar.com/.well-known/mcp.json"><img src="https://img.shields.io/badge/MCP-Streamable_HTTP-1D1B17?style=flat-square&logoColor=C2994A" alt="MCP Streamable HTTP" /></a>
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-1D1B17?style=flat-square&logoColor=C2994A" alt="MIT License" /></a>
-    <a href="./SECURITY.md"><img src="https://img.shields.io/badge/Security-100%25_Read--Only-1D1B17?style=flat-square&logoColor=1F6B43" alt="Read-Only Security" /></a>
-    <a href="./mt5/ForexNewsRadar_PropShield.mq5"><img src="https://img.shields.io/badge/MetaTrader_5-Zero--DLL_MQL5-1D1B17?style=flat-square&logoColor=C2994A" alt="Zero-DLL MQL5" /></a>
-    <a href="https://glama.ai/mcp/servers/ForexNewsRadar/forexnewsradar-mcp"><img src="https://glama.ai/mcp/servers/ForexNewsRadar/forexnewsradar-mcp/badges/score.svg" alt="Glama MCP Server" /></a>
-  </p>
-
-  <p>
-    <a href="https://forexnewsradar.com">Live Terminal</a> &nbsp;&bull;&nbsp;
-    <a href="https://forexnewsradar.com/trial">7-Day Free Trial (No Card)</a> &nbsp;&bull;&nbsp;
-    <a href="https://forexnewsradar.com/?mcp=1">MCP Setup</a> &nbsp;&bull;&nbsp;
-    <a href="https://forexnewsradar.com/solutions">Engineering Playbooks</a> &nbsp;&bull;&nbsp;
-    <a href="https://forexnewsradar.com/guides">Video Academy</a> &nbsp;&bull;&nbsp;
-    <a href="https://forexnewsradar.com/openapi.json">OpenAPI 3.1</a> &nbsp;&bull;&nbsp;
-    <a href="https://forexnewsradar.com/llms.txt">llms.txt</a> &nbsp;&bull;&nbsp;<a href="https://status.forexnewsradar.com">Live Status</a>
-  </p>
-</div>
+> **Start with zero API key:** Leave `FNR_API_KEY` / `Authorization` unset to query live **`EUR/USD`** immediately (`30 req/min` on MCP, `120 req/min` on REST). Unlock Gold, Silver, and all 18 pairs free for 7 days (instant browser unlock, email only, no card, auto-expires) at **[forexnewsradar.com/trial](https://forexnewsradar.com/trial)**.
 
 ---
 
-## Overview
+## What makes this different from an economic calendar?
 
-**[ForexNewsRadar](https://forexnewsradar.com)** delivers **post-news directional predictions (`BUY` / `SELL` / `NEUTRAL`)** and **4 post-release `VETO` shields** (`Whipsaw`, `Collision`, `Foreign Noise`, `Toxic Window`) across **18 FX majors, JPY crosses, Gold (`XAUUSD`), and Silver (`XAGUSD`)** using per-pair Gradient-Boosted Decision Tree models evaluated on unrevised first-print macro releases and post-print microstructure—with a strict **prop-firm `T-5m` pre/post-news compliance shield** (**FTMO**, **FundingPips**, **The5ers**) built in as a bonus.
+An economic calendar tells you *when* CPI or Nonfarm Payrolls is scheduled. It cannot tell your agent whether the print triggered a genuine directional move or a two-way liquidity sweep that will stop out both sides.
 
-- **Free Forever on `EUR/USD`:** Live REST API, Remote MCP, and Stdio bridge work on `EUR/USD` with **no API key**.
-- **7-Day Free Trial (All 18 Pairs):** Unlock Gold (`XAUUSD`), Silver (`XAGUSD`), and all 18 FX pairs at **[`forexnewsradar.com/trial`](https://forexnewsradar.com/trial)** — email only, no card, expires automatically.
-- **Production Remote MCP Endpoint:** **`https://forexnewsradar.com/mcp`** (Cloudflare Edge Streamable HTTP).
-
----
-
-## System Architecture
-
-One real-time quantitative engine serves human desks, MetaTrader 5 bots (including compiled `.ex5` EAs), and AI coding/trading agents without fragile scraper rate limits or broker clock drift:
-
-```mermaid
-flowchart LR
-  Edge["ForexNewsRadar Cloudflare Edge\n18 FX & Gold · Post-News BUY/SELL Drift + 4-Guard VETO"]
-
-  Edge -->|"Streamable HTTP MCP\nPOST /mcp (Keyless EUR/USD + 18-Pair Key)"| Agents["AI Agents & Native Clients\nClaude Code · Cursor · Codex · ChatGPT · MT5 MCP"]
-  Edge -->|"Zero-Dep Stdio Bridge\nbridge/fnr-mcp-bridge.mjs"| Stdio["Stdio-Only Hosts\nClaude Desktop · Windsurf · Cline · Antigravity"]
-  Edge -->|"Compact JSON (4 req/min)\nGET /api/v1/pairs?compact=1"| Hub["MT5 Master Hub EA\nmt5/ForexNewsRadar_PropShield.mq5"]
-
-  Hub -->|"GlobalVariableTemp()\n~0.001ms Volatile RAM Bus"| EAs["Custom .mq5 EAs\nmt5/ForexNewsRadar.mqh (FNR_GetBias + FNR_IsPropSafe)"]
-  Hub -->|"OnTradeTransaction()\n8/min Hyperactivity Cap"| Ex5["Compiled .ex5 Bots\nPending-Order Sweep Only"]
-```
+| Capability | Typical Economic Calendar / XML Feed | ForexNewsRadar MCP (`v4.6.9`) |
+| :--- | :--- | :--- |
+| **Post-release direction** | None (raw timestamp + headline only) | Per-pair **Gradient-Boosted Decision Trees** publish fixed `BUY`, `SELL`, or `NEUTRAL` follow-through bias |
+| **Whipsaw & chop protection** | None (static pause timers only) | 4 post-release `VETO` shields: **Whipsaw**, **Collision**, **Foreign Noise**, **Toxic Window** |
+| **Prop-firm news windows** | Manual offset math (prone to DST bugs) | Dedicated `prop_safe_to_trade` boolean + `wait_seconds` for FTMO, FundingPips, and The5ers `T-5m` / `+5m` rules |
+| **Failure behavior** | Empty array `[]` or `HTTP 429` looks like "no news" | Strict **fail-closed**: `stale: true`, `ok: false`, and `allowed_to_open_trade: false` never masquerade as `CLEAR` |
+| **Context footprint & safety** | Generic web scrapers (SSRF / prompt-injection risk) | **5 strictly read-only tools**, fixed symbol parameters (zero arbitrary URLs), strict `Origin -> HTTP 403` |
 
 ---
 
-## Repository Contents
+## Quickstart (1-Command Install)
 
-```text
-.
-├── .github/workflows/ci.yml    # Automated JS, JSON, MQL5 & asset CI
-├── package.json                # Zero-dep Node >=18.17 pkg & npx bin
-├── server.json                 # Official MCP Registry manifest
-├── glama.json                  # Glama directory maintainer manifest
-├── smithery.yaml               # Remote HTTP config schema
-├── SECURITY.md                 # Security policy & disclosure email
-├── CONTRIBUTING.md             # Contribution & PR guidelines
-├── bridge/
-│   └── fnr-mcp-bridge.mjs      # Hardened keyless-ready Stdio -> HTTP MCP bridge
-├── mt5/
-│   ├── ForexNewsRadar_PropShield.mq5  # Zero-DLL Master Hub EA
-│   └── ForexNewsRadar.mqh             # Hybrid RAM/WebRequest Prediction & Shield header
-├── docs/assets/                # F3 Ultra banner & technical visuals
-└── LICENSE                     # MIT License
-```
+No local Node, Python, or Docker runtime is required. Connect directly over remote Streamable HTTP. *(If your agent still opens a trade during a `VETO`, that is a prompt problem, not a data problem.)*
 
----
-
-## 1. Remote Streamable HTTP MCP Server (`com.forexnewsradar/mcp`)
-
-| Property | Value |
-| :--- | :--- |
-| **Official Registry ID** | [`com.forexnewsradar/mcp`](https://registry.modelcontextprotocol.io/?q=com.forexnewsradar) |
-| **Production Endpoint** | `https://forexnewsradar.com/mcp` |
-| **Glama Server & Inspector** | [`glama.ai/mcp/servers/ForexNewsRadar/forexnewsradar-mcp`](https://glama.ai/mcp/servers/ForexNewsRadar/forexnewsradar-mcp) |
-| **Protocol Compatibility** | `2026-07-28`, `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` |
-| **Discovery Metadata** | [`/.well-known/mcp.json`](https://forexnewsradar.com/.well-known/mcp.json) (RFC 8615) &nbsp;&bull;&nbsp; [`/.well-known/oauth-protected-resource`](https://forexnewsradar.com/.well-known/oauth-protected-resource) (RFC 9728) |
-| **Authentication** | **Keyless on `EUR/USD`** (leave `FNR_API_KEY` unset); optional `Authorization: Bearer <FNR_API_KEY>` unlocks Gold (`XAUUSD`) & all 18 pairs ([7-Day Free Trial](https://forexnewsradar.com/trial), no card) |
-
-### Claude Code (1-Line CLI — Works Keyless on `EUR/USD`!)
+### Universal CLI (`add-mcp`)
 
 ```bash
-# Instant keyless EUR/USD setup (no key needed)
-claude mcp add --transport http forexnewsradar https://forexnewsradar.com/mcp
-
-# Or unlock Gold (XAUUSD) & all 18 pairs with a free 7-day trial key from https://forexnewsradar.com/trial
-export FNR_API_KEY="fnr_live_your_token_here"
-claude mcp add --transport http forexnewsradar https://forexnewsradar.com/mcp \
-  --header "Authorization: Bearer $FNR_API_KEY"
+npx add-mcp 'https://forexnewsradar.com/mcp'
 ```
 
-### Cursor / Standard `.mcp.json`
+### Claude Code
+
+```bash
+# Free live EUR/USD (no API key required)
+claude mcp add --transport http forexnewsradar https://forexnewsradar.com/mcp
+
+# Gold (XAUUSD) & all 18 pairs (240 req/min)
+claude mcp add --transport http forexnewsradar https://forexnewsradar.com/mcp \
+  --header "Authorization: Bearer ${FNR_API_KEY}"
+```
+
+### `.mcp.json` (Claude Code / Cursor / Codex)
+
+> **Free live `EUR/USD`:** Omit the `"headers"` block completely to run keyless. Add `"headers"` when using a 7-day trial key or 30-day pass for Gold and all 18 pairs.
 
 ```json
 {
@@ -123,131 +62,99 @@ claude mcp add --transport http forexnewsradar https://forexnewsradar.com/mcp \
 }
 ```
 
-*(Add `"headers": { "Authorization": "Bearer ${FNR_API_KEY}" }` to unlock Gold and all 18 pairs.)*
-
-### Native MetaTrader 5 MCP Client
-
-In current MetaTrader 5 builds with native MCP client support:
-1. Open `Tools -> Options -> MCP`.
-2. Click **`+ Add new MCP server`**.
-3. Set **Endpoint** to `https://forexnewsradar.com/mcp` (and optionally paste your `FNR_API_KEY` for Gold & all 18 pairs).
-
-### Stdio-Only Hosts (Claude Desktop, Windsurf, Cline, Antigravity)
-
-Run the zero-dependency Node.js (`>=18.17.0`) bridge directly via `npx` (leave `env` empty for free live `EUR/USD`, or pass `FNR_API_KEY` for all 18 pairs):
+With an optional key (`Authorization: Bearer fnr_live_...`):
 
 ```json
 {
   "mcpServers": {
     "forexnewsradar": {
-      "command": "npx",
-      "args": ["-y", "github:ForexNewsRadar/forexnewsradar-mcp"]
+      "type": "http",
+      "url": "https://forexnewsradar.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FNR_API_KEY}"
+      }
     }
   }
 }
 ```
 
-When cloning locally, you can save `FNR_API_KEY=fnr_live_...` inside a gitignored `.env` file in the repository root (`bridge/fnr-mcp-bridge.mjs` reads it automatically).
+### Verify Live JSON in 3 Seconds (`curl` & Python SDK)
 
-### Five Strictly Read-Only MCP Tools
+```bash
+# Free live EUR/USD (200 OK, no key) | Unlock Gold & all 18 pairs free for 7 days (no card): https://forexnewsradar.com/trial
+curl "https://forexnewsradar.com/api/v1/pairs/EURUSD?compact=1"
+```
 
-All five tools enforce an `Object.hasOwn` parameter allowlist (failing closed on unknown arguments) and normalize spoken aliases (`GOLD -> XAUUSD`, `SILVER -> XAGUSD`) plus broker suffixes (`EURUSD.pro`, `XAUUSDm`, `mEURUSD`) server-side:
+Example excerpt from the 15-field `compact=1` JSON payload (no signup or email required):
 
-| Tool | Purpose & Returned Fields |
-| :--- | :--- |
-| `check_prop_trade_gate` | Instant post-news verdict & pre-trade gate returning directional bias (`BUY` / `SELL` / `NEUTRAL`), `VETO` reason, `prop_safe_to_trade` (`T-5m` bonus shield), `wait_seconds`, and `surprise_z` |
-| `get_pair_telemetry` | Full instrument telemetry: `live_state`, `agent_guidance`, next Tier-1 catalyst countdown, recent macro prints (`Actual vs. Forecast`, `surprise_z`), and closed ECN fills |
-| `list_radar_pairs` | Multi-pair snapshot across Tokyo, London, and New York sessions (`all`, `unlocked`, `active_signals`, `Metals`, `USD`, `EUR`, `JPY`, `GBP`) |
-| `get_macro_feed` | Unified stream of upcoming Red-Folder catalysts, active `PRE_NEWS` / `VETO` locks, and recent macro prints |
-| `get_entitlement_status` | Introspects active mode (Free `EUR/USD` or 18-pair key), expiry timestamp, and per-minute quota (`240 req/min`) |
-
----
-
-## 2. Zero-DLL MetaTrader 5 Prediction SDK & PropShield EA
-
-[`mt5/ForexNewsRadar_PropShield.mq5`](./mt5/ForexNewsRadar_PropShield.mq5) and [`mt5/ForexNewsRadar.mqh`](./mt5/ForexNewsRadar.mqh) deliver live post-news directional bias (`BUY` / `SELL` / `VETO`) plus built-in prop-firm `T-5m` protection with zero DLLs—eliminating broken `CalendarValueHistory()` / `MqlCalendarValue` calls on white-label servers (direct download under [Releases `v4.6.5`](https://github.com/ForexNewsRadar/forexnewsradar-mcp/releases/tag/v4.6.5)):
-
-1. Attach `ForexNewsRadar_PropShield.mq5` to **one chart** (for example `EURUSD`).
-2. Whitelist `https://forexnewsradar.com` in `Tools -> Options -> Expert Advisors -> Allow WebRequest for listed URL`.
-3. Every 15 seconds (`4 req/min`), the Hub EA fetches `GET /api/v1/pairs?compact=1`, displays live status across open charts, and updates volatile RAM globals via `GlobalVariableTemp()`:
-
-| Volatile RAM Global | Semantics |
-| :--- | :--- |
-| `FNR_HEARTBEAT_TS` | UTC epoch timestamp of the last valid sync (fail-closed if missing or older than `45s`) |
-| `FNR_BIAS_<SYM>` | `1.0` (`BUY`), `-1.0` (`SELL`), or `0.0` (`NEUTRAL`) post-news directional prediction |
-| `FNR_PROP_SAFE_<SYM>` | `1.0` when clear to trade; `0.0` during `VETO`, `T-5m PRE_NEWS`, 5-minute post-release window, stale feed, or locked pair |
-| `FNR_WAIT_SEC_<SYM>` | Exact countdown in seconds until the restricted window clears |
-| `FNR_UNLOCKED_<SYM>` | `1.0` if the pair is unlocked on the active key |
-
-For compiled third-party `.ex5` bots without source code, optional pending-order protection (`InpDeletePendingOnVeto = true`, `false` by default) intercepts pending orders via `OnTradeTransaction(TRADE_TRANSACTION_ORDER_ADD)` during active `PRE_NEWS` / `VETO` windows, **never touches open market positions**, and enforces an `InpMaxDeletesPerMin = 8` circuit breaker.
-
-### Drop-In MQL5 Check (`mt5/ForexNewsRadar.mqh`)
-
-Copy [`mt5/ForexNewsRadar.mqh`](./mt5/ForexNewsRadar.mqh) into `MQL5/Include/`:
-
-```mql5
-#include <ForexNewsRadar.mqh> // Place ForexNewsRadar.mqh inside MQL5/Include/
-
-input string InpFnrApiKey = ""; // Leave blank for free live EUR/USD, or paste 7-day trial key
-
-void OnTick() {
-   // Reads PropShield RAM globals in ~0.001ms (or falls back to cached WebRequest)
-   if(!FNR_IsPropSafe(_Symbol, InpFnrApiKey)) {
-      return; // VETO or T-5m restricted news window active
-   }
-   // Optional: inspect live post-news directional bias (+1 BUY, -1 SELL, 0 NEUTRAL)
-   int bias = FNR_GetBias(_Symbol, InpFnrApiKey);
+```json
+{
+  "symbol": "EURUSD",
+  "status": "CLEAR",
+  "safe_to_trade": true,
+  "prop_safe_to_trade": true,
+  "direction_bias": "NEUTRAL",
+  "prop_wait_sec": 0,
+  "stale": false
 }
 ```
 
----
-
-## 3. Test the Live Wire Without an API Key
-
-`EUR/USD` telemetry and MCP discovery metadata are open permanently with no API key required:
+Headless Python bots can use the zero-dependency MIT client (`v1.2.1`):
 
 ```bash
-# RFC 8615 MCP Server Card (capabilities & tool schemas)
-curl -sS https://forexnewsradar.com/.well-known/mcp.json
-
-# Full EUR/USD live post-news telemetry (BUY/SELL/VETO state, agent_guidance, recent releases)
-curl -sS https://forexnewsradar.com/api/v1/pairs/EURUSD
-
-# ~250-byte flat JSON payload tailored for MQL5 WebRequest() char[] buffers
-curl -sS "https://forexnewsradar.com/api/v1/pairs/EURUSD?compact=1"
+pip install forexnewsradar
 ```
 
----
-
-## 4. Security & Read-Only Guarantees
-
-See [`SECURITY.md`](./SECURITY.md) for the full disclosure policy:
-- **100% Read-Only MCP:** None of the 5 MCP tools can place, modify, or close trades, or access broker accounts.
-- **Fail-Closed Validation:** Unknown tool arguments (`Object.hasOwn` allowlist), stale heartbeats, and HTTP 402/5xx errors default to `prop_safe_to_trade: false`.
-- **Hardened Stdio Bridge:** `bridge/fnr-mcp-bridge.mjs` uses zero npm dependencies, supports keyless free `EUR/USD`, pins HTTPS requests strictly to `forexnewsradar.com`, enforces `redirect: 'error'`, and redacts `fnr_live_` tokens in error output.
-- **Zero-DLL MQL5:** Both `.mq5` and `.mqh` files compile cleanly in MetaEditor using only native `WebRequest()` and `GlobalVariableTemp()`.
+MetaTrader 5 Expert Advisors can connect with **zero `.dll` binaries** using the plain-text native `WebRequest()` header [`ForexNewsRadar.mqh`](https://forexnewsradar.com/downloads/ForexNewsRadar.mqh) (`v4.73`) and reference EA [`ForexNewsRadar_PropShield.mq5`](https://forexnewsradar.com/downloads/ForexNewsRadar_PropShield.mq5) (no auto-trade; it only gates entries).
 
 ---
 
-## 5. Official Platform Resources & Engineering Playbooks
+## Tools, Resources & Prompts
 
-### Core Product & Machine-Readable Specs
-- **Live 18-Pair Terminal (`EUR/USD` Free Forever):** https://forexnewsradar.com
-- **7-Day Free Trial (All 18 Pairs · Email Only · No Card):** https://forexnewsradar.com/trial
-- **MCP Integration Portal & Quickstart:** https://forexnewsradar.com/?mcp=1
-- **Official MCP Registry Listing:** https://registry.modelcontextprotocol.io/?q=com.forexnewsradar
-- **Glama MCP Listing:** https://glama.ai/mcp/servers/ForexNewsRadar/forexnewsradar-mcp
-- **OpenAPI 3.1 Specification:** https://forexnewsradar.com/openapi.json
-- **Agent Docs (`/llms.txt` & `/llms-full.txt`):** https://forexnewsradar.com/llms.txt &nbsp;&bull;&nbsp; https://forexnewsradar.com/llms-full.txt
-- **Partner & Affiliate Portal (`35%–50%`):** https://forexnewsradar.com/partners
+All 5 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: false`. Broker suffixes (`EURUSD.pro`, `XAUUSDm`, `GOLD`, `SILVER`) normalize automatically.
 
-### Engineering Playbooks (`/solutions`) & Video Academy (`/guides`)
-- **[XAUUSD Gold CPI & NFP News Signal API](https://forexnewsradar.com/solutions/xauusd-gold-cpi-nfp-news-api):** Post-release Gold direction & whipsaw `VETO`
-- **[Forex & Gold Macro Drift API](https://forexnewsradar.com/solutions/forex-gold-macro-drift-api):** Quantitative 15–60m+ post-announcement macro drift telemetry
-- **[Prop-Firm News Rule MT5 EA Guide](https://forexnewsradar.com/solutions/prop-firm-news-rule-mt5-ea):** FTMO, FundingPips & The5ers `T-5m` compliance
-- **[Forex & Gold Macro News MCP Server Guide](https://forexnewsradar.com/solutions/forex-gold-macro-news-mcp-server):** Connecting Claude Code, Cursor, Codex, ChatGPT & native MT5
-- **[Quant Video Academy (`/guides`)](https://forexnewsradar.com/guides)** &nbsp;&bull;&nbsp; **[YouTube `@ForexNewsRadar`](https://www.youtube.com/@ForexNewsRadar)**
+| Tool | When to Call | Inputs | Key Output Fields |
+| :--- | :--- | :--- | :--- |
+| **`check_prop_trade_gate`** | Before every trade entry or pending-order change | `symbol` (default `"EURUSD"`), `prop_account` (default `true`) | `allowed_to_open_trade`, `prop_safe_to_trade`, `safe_to_trade`, `status`, `direction_bias` (`BUY \| SELL \| NEUTRAL`), `wait_seconds`, `veto_reason`, `latest_release` |
+| **`get_pair_telemetry`** | When you need full macro context, recent releases, and closed ECN trade history | `symbol` (default `"EURUSD"`), `max_releases` (`1..15`, default `5`) | `live_state` (`CLEAR \| PRE_NEWS \| BUY \| SELL \| VETO`), `agent_guidance`, `next_event`, `recent_releases`, `strategy_activity` |
+| **`list_radar_pairs`** | To scan all 18 pairs for active directional impulses or active VETO halts | `filter` (`all`, `unlocked`, `active_signals`, `Metals`, `USD`, `EUR`, `JPY`, `GBP`), `compact` (default `true`) | `data[]` per-pair verdicts, `radar_health`, `returned_count`, `unchecked_locked_pairs_count` |
+| **`get_macro_feed`** | To inspect upcoming high-impact catalysts and active session locks | `currency` (optional ISO), `symbol` (optional), `limit` (`0..25`, default `8`) | `upcoming_events` (`scheduled_at`, `starts_in_sec`, `pre_veto_minutes`), `active_vetoes`, `releases` |
+| **`get_entitlement_status`** | To verify active key scope, expiration timestamp, and per-minute quota | None | `authenticated`, `tier`, `unlocked_pairs`, `expires_at`, `rate_limit_per_min` |
 
-### Flagship Live Pair Pages & Community
-- **Live Instrument Telemetry:** [EUR/USD](https://forexnewsradar.com/pairs/eurusd) &nbsp;&bull;&nbsp; [XAU/USD (Gold)](https://forexnewsradar.com/pairs/xauusd) &nbsp;&bull;&nbsp; [XAG/USD (Silver)](https://forexnewsradar.com/pairs/xagusd) &nbsp;&bull;&nbsp; [GBP/USD](https://forexnewsradar.com/pairs/gbpusd) &nbsp;&bull;&nbsp; [USD/JPY](https://forexnewsradar.com/pairs/usdjpy) &nbsp;&bull;&nbsp; [GBP/JPY](https://forexnewsradar.com/pairs/gbpjpy)
-- **Community & Updates:** [X `@ForexNewsRadarX`](https://x.com/ForexNewsRadarX) &nbsp;&bull;&nbsp; [Reddit `r/ForexNewsRadar`](https://reddit.com/r/ForexNewsRadar) &nbsp;&bull;&nbsp; [Dev.to `@forexnewsradar`](https://dev.to/forexnewsradar)
+### Built-in Resources & Prompts
+
+- **Resources:** `forexnewsradar://docs/llms` (full agent & API reference), `forexnewsradar://catalog/pairs` (18-pair metadata and peak sessions).
+- **Prompts:** `pre_trade_prop_check` (single-pair prop-firm & whipsaw check), `session_macro_briefing` (Tokyo, London, or New York macro briefing).
+
+---
+
+## 18 Monitored Markets
+
+- **Metals:** `XAUUSD` (Gold), `XAGUSD` (Silver)
+- **FX Majors:** `EURUSD` *(free keyless)*, `GBPUSD`, `USDJPY`, `AUDUSD`, `USDCAD`, `USDCHF`, `NZDUSD`
+- **JPY & Crosses:** `EURJPY`, `GBPJPY`, `AUDJPY`, `CADJPY`, `NZDJPY`, `CHFJPY`, `EURAUD`, `GBPAUD`, `EURCHF`
+
+---
+
+## Access, Rate Limits & Pricing (Zero Auto-Renewal)
+
+All paid passes are **fixed-term one-time purchases** via Apple Pay, Google Pay, or Card (Whop Merchant of Record). Zero recurring billing, no card stored on ForexNewsRadar servers, and every pass expires automatically at the end of its term (for example, after day 30).
+
+| Tier | Markets | MCP Rate Limit | REST Rate Limit | Price |
+| :--- | :--- | :--- | :--- | :--- |
+| **Free Keyless** | `EUR/USD` live | `30 req/min` | `120 req/min` | **$0** (no signup, no key) |
+| **7-Day Free Trial** | All 18 pairs + Gold & Silver | `240 req/min` | `240 req/min` | **$0** ([forexnewsradar.com/trial](https://forexnewsradar.com/trial): email only, no card, auto-expires day 7) |
+| **Single Pair Pass** | Any 1 pair (e.g. `XAUUSD` or `USDJPY`) | `240 req/min` | `240 req/min` | **$9** / 30d · **$24** / 90d · **$79** / 365d |
+| **All 18 Pairs Pass** | All 18 FX, Gold & Silver pairs | `240 req/min` | `240 req/min` | **$29** / 30d · **$69** / 90d · **$199** / 365d |
+
+---
+
+## Security, Audits & Verification
+
+- **Independent MCP Audits:** Graded **100/100 Grade A** on [MCP Check](https://mcp.nischaldhakal.com.np/api/servers?q=forexnewsradar), **97/100 Grade A** (`0` Critical/High/Medium findings) on [mcpwatch.io](https://www.mcpwatch.io/s/com-forexnewsradar-mcp-a700dc2e), and verified daily keyless on [mcptry.com](https://mcptry.com/servers/com.forexnewsradar/mcp).
+- **Transport Hardening:** Stateless Cloudflare Workers edge runtime, strict `Origin` header validation (`HTTP 403 Forbidden` on unauthorized cross-site origins), zero cookie-CSRF surface, query-string secrets rejected with `HTTP 400`, and fail-closed auth (`401/403/429` without silent downgrade).
+- **Transparency & Uptime:** Public methodology at [forexnewsradar.com/methodology](https://forexnewsradar.com/methodology), live unedited ECN blotter on [forexnewsradar.com](https://forexnewsradar.com/), OpenAPI 3.1 spec at [`/openapi.json`](https://forexnewsradar.com/openapi.json), and public uptime monitoring at [status.forexnewsradar.com](https://status.forexnewsradar.com).
+
+---
+
+*Software-only market telemetry and risk-gating infrastructure. Not investment advice.*
