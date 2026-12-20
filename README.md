@@ -1,3 +1,9 @@
+<div align="center">
+  <a href="https://forexnewsradar.com">
+    <img src="./docs/assets/banner-hero.png" alt="ForexNewsRadar: Post-News BUY/SELL Direction Predictions & Whipsaw VETO for 18 FX & Gold Pairs" width="100%" />
+  </a>
+</div>
+
 # ForexNewsRadar MCP Server
 
 [![MCP Check 100/100 Grade A](https://img.shields.io/badge/MCP_Check-100%2F100_Grade_A-1F6B43)](https://mcp.nischaldhakal.com.np/api/servers?q=forexnewsradar)
