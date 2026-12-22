@@ -25,9 +25,26 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
-            for (const f of ["package.json", "server.json", "glama.json"]) {
+            const manifests = [
+              "package.json",
+              "server.json",
+              "glama.json",
+              "plugin.json",
+              ".mcp.json",
+              "mcp.json",
+              "mcp_config.json",
+              "gemini-extension.json",
+              ".antigravity-plugin/plugin.json",
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              ".grok-plugin/plugin.json",
+            ];
+            for (const f of manifests) {
               const obj = JSON.parse(fs.readFileSync(f, "utf8"));
               if (!obj || typeof obj !== "object") throw new Error("Invalid JSON: " + f);
+            }
+            for (const reqFile of ["skills/forexnewsradar-macro-gate/SKILL.md", "assets/forexnewsradar-logo.png"]) {
+              if (!fs.existsSync(reqFile)) throw new Error("Missing plugin asset: " + reqFile);
             }
             const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
             if (!fs.existsSync(pkg.bin["forexnewsradar-mcp"])) throw new Error("Missing bin target");
@@ -45,5 +62,5 @@ jobs:
             for (const r of new Set(refs)) {
               if (!fs.existsSync(r)) throw new Error("Missing asset referenced in README.md: " + r);
             }
-            console.log("ALL CI CHECKS PASSED:", { manifests: 3, mql5: 2, assets: new Set(refs).size });
+            console.log("ALL CI CHECKS PASSED:", { manifests: manifests.length, mql5: 2, assets: new Set(refs).size });
           '
