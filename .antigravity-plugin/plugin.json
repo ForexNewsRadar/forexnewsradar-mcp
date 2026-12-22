@@ -1,0 +1,18 @@
+{
+  "name": "forexnewsradar",
+  "displayName": "ForexNewsRadar",
+  "version": "4.6.9",
+  "description": "Live Gold (XAU/USD) and 18-pair FX post-news directional verdicts (BUY/SELL), Whipsaw VETO shields, and prop-firm T-5m trade gates via strictly read-only MCP.",
+  "logo": "assets/forexnewsradar-logo.png",
+  "author": {
+    "name": "ForexNewsRadar",
+    "url": "https://forexnewsradar.com/"
+  },
+  "homepage": "https://forexnewsradar.com/",
+  "repository": "https://github.com/ForexNewsRadar/forexnewsradar-mcp",
+  "suggestedPrompts": [
+    "Check if EUR/USD is currently safe to trade on a prop-firm account right now.",
+    "Show me full real-time macro telemetry and recent unrevised releases for EUR/USD.",
+    "List all 18 monitored FX and Gold pairs and check upcoming Tier-1 USD catalysts."
+  ]
+}
