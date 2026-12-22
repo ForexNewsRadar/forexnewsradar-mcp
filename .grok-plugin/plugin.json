@@ -1,0 +1,23 @@
+{
+  "name": "forexnewsradar",
+  "version": "4.6.9",
+  "description": "Live Gold (XAU/USD) and 18-pair FX post-news directional verdicts (BUY/SELL) and Whipsaw VETO trade gates via strictly read-only MCP.",
+  "author": {
+    "name": "ForexNewsRadar",
+    "email": "support@forexnewsradar.com"
+  },
+  "homepage": "https://forexnewsradar.com/",
+  "repository": "https://github.com/ForexNewsRadar/forexnewsradar-mcp",
+  "license": "MIT",
+  "keywords": [
+    "forex",
+    "gold",
+    "xauusd",
+    "macro-drift",
+    "whipsaw-veto",
+    "prop-firm",
+    "mt5",
+    "ctrader"
+  ],
+  "logo": "assets/forexnewsradar-logo.png"
+}
