@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "forexnewsradar-mcp",
+  "owner": {
+    "name": "ForexNewsRadar",
+    "email": "support@forexnewsradar.com"
+  },
+  "description": "Live Gold (XAU/USD) and 18-pair FX post-news directional verdicts (BUY/SELL) and Whipsaw VETO trade gates.",
+  "metadata": {
+    "description": "Live Gold (XAU/USD) and 18-pair FX post-news directional verdicts (BUY/SELL) and Whipsaw VETO trade gates."
+  },
+  "plugins": [
+    {
+      "name": "forexnewsradar",
+      "source": "./",
+      "description": "Strictly read-only quantitative macro telemetry and prop-firm pre-trade gate MCP server for Gold (XAU/USD), Silver, and 16 FX pairs.",
+      "homepage": "https://forexnewsradar.com/",
+      "license": "MIT",
+      "keywords": [
+        "forex",
+        "gold",
+        "xauusd",
+        "macro-drift",
+        "whipsaw-veto",
+        "prop-firm",
+        "mt5",
+        "ctrader"
+      ],
+      "category": "finance"
+    }
+  ]
+}
