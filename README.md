@@ -42,7 +42,23 @@ No local Node, Python, or Docker runtime is required. Connect directly over remo
 npx add-mcp 'https://forexnewsradar.com/mcp'
 ```
 
-### Claude Code
+### 1-Click Agent Plugin Bundles (MCP + Pre-Trade Skill)
+
+Install both the remote MCP server and the fail-closed `forexnewsradar-macro-gate` pre-trade skill in one command (pairs cleanly with execution plugins such as cTrader MCP or MT5):
+
+```bash
+# Claude Code Plugin Marketplace (keyless EUR/USD out of the box)
+claude plugin marketplace add ForexNewsRadar/forexnewsradar-mcp
+claude plugin install forexnewsradar@forexnewsradar-mcp
+
+# Google Antigravity
+agy plugin install https://github.com/ForexNewsRadar/forexnewsradar-mcp
+
+# Gemini CLI
+gemini extensions install https://github.com/ForexNewsRadar/forexnewsradar-mcp
+```
+
+### Claude Code (Raw MCP Command)
 
 ```bash
 # Free live EUR/USD (no API key required)
@@ -122,7 +138,7 @@ All 5 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idemp
 | Tool | When to Call | Inputs | Key Output Fields |
 | :--- | :--- | :--- | :--- |
 | **`check_prop_trade_gate`** | Before every trade entry or pending-order change | `symbol` (default `"EURUSD"`), `prop_account` (default `true`) | `allowed_to_open_trade`, `prop_safe_to_trade`, `safe_to_trade`, `status`, `direction_bias` (`BUY \| SELL \| NEUTRAL`), `wait_seconds`, `veto_reason`, `latest_release` |
-| **`get_pair_telemetry`** | When you need full macro context, recent releases, and closed ECN trade history | `symbol` (default `"EURUSD"`), `max_releases` (`1..15`, default `5`) | `live_state` (`CLEAR \| PRE_NEWS \| BUY \| SELL \| VETO`), `agent_guidance`, `next_event`, `recent_releases`, `strategy_activity` |
+| **`get_pair_telemetry`** | When you need full macro context, recent releases, and closed ECN trade history | `symbol` (default `"EURUSD"`), `max_releases` (`1..15`, default `5`) | `live_state.status` (`CLEAR \| PRE_NEWS \| BUY \| SELL \| VETO`), `agent_guidance`, `next_event`, `recent_releases`, `strategy_activity` |
 | **`list_radar_pairs`** | To scan all 18 pairs for active directional impulses or active VETO halts | `filter` (`all`, `unlocked`, `active_signals`, `Metals`, `USD`, `EUR`, `JPY`, `GBP`), `compact` (default `true`) | `data[]` per-pair verdicts, `radar_health`, `returned_count`, `unchecked_locked_pairs_count` |
 | **`get_macro_feed`** | To inspect upcoming high-impact catalysts and active session locks | `currency` (optional ISO), `symbol` (optional), `limit` (`0..25`, default `8`) | `upcoming_events` (`scheduled_at`, `starts_in_sec`, `pre_veto_minutes`), `active_vetoes`, `releases` |
 | **`get_entitlement_status`** | To verify active key scope, expiration timestamp, and per-minute quota | None | `authenticated`, `tier`, `unlocked_pairs`, `expires_at`, `rate_limit_per_min` |

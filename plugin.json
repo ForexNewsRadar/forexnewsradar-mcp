@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "forexnewsradar",
+  "version": "4.6.9",
+  "description": "Live Gold (XAU/USD) and 18-pair FX post-news directional verdicts (BUY/SELL) and Whipsaw VETO trade gates via strictly read-only MCP.",
+  "author": {
+    "name": "ForexNewsRadar",
+    "url": "https://forexnewsradar.com/"
+  },
+  "homepage": "https://forexnewsradar.com/",
+  "repository": "https://github.com/ForexNewsRadar/forexnewsradar-mcp",
+  "license": "MIT",
+  "keywords": [
+    "forex",
+    "gold",
+    "xauusd",
+    "macro-drift",
+    "whipsaw-veto",
+    "prop-firm",
+    "mt5",
+    "ctrader"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ForexNewsRadar",
+        "shortDescription": "Gold & FX post-news verdicts and Whipsaw VETO",
+        "longDescription": "ForexNewsRadar is a strictly read-only quantitative macro telemetry and pre-trade gate MCP server covering Gold (XAU/USD), Silver (XAG/USD), and 16 major/cross FX pairs across Tokyo, London, and New York sessions.\n\nAfter Tier-1 macroeconomic prints, per-pair Gradient-Boosted Decision Tree models output actionable post-release directional verdicts (BUY/SELL) or Whipsaw, Collision, Foreign Noise, and Toxic Window VETO blocks alongside prop-firm T-5m restricted-window safety checks.\n\nLive EUR/USD works immediately with zero API key (30 req/min). Optional Bearer keys unlock Gold and all 18 pairs (240 req/min) via a free 7-day no-card trial at https://forexnewsradar.com/trial. Strictly software-only and read-only — never places orders or touches brokerage credentials.",
+        "developerName": "ForexNewsRadar",
+        "category": "Finance",
+        "defaultPrompt": [
+          "Check if EUR/USD is currently safe to trade on a prop-firm account right now.",
+          "Show me the latest unrevised macro releases and live verdict for EUR/USD.",
+          "List upcoming Tier-1 USD catalysts and check active VETO shields across FX and Gold."
+        ],
+        "websiteURL": "https://forexnewsradar.com/",
+        "supportURL": "https://status.forexnewsradar.com/",
+        "privacyPolicyURL": "https://forexnewsradar.com/terms",
+        "termsOfServiceURL": "https://forexnewsradar.com/terms",
+        "logo": "./assets/forexnewsradar-logo.png",
+        "composerIcon": "./assets/forexnewsradar-logo.png",
+        "logoDark": "./assets/forexnewsradar-logo.png",
+        "composerIconDark": "./assets/forexnewsradar-logo.png",
+        "brandColor": "#C2994A",
+        "brandColorDark": "#E3C47E"
+      }
+    }
+  }
+}

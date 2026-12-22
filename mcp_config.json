@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "forexnewsradar_mcp": {
+      "serverUrl": "https://forexnewsradar.com/mcp",
+      "tools": {
+        "check_prop_trade_gate": {
+          "eager": true
+        },
+        "get_pair_telemetry": {
+          "eager": true
+        },
+        "list_radar_pairs": {
+          "eager": true
+        },
+        "get_macro_feed": {
+          "eager": true
+        },
+        "get_entitlement_status": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

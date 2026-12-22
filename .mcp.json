@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "forexnewsradar": {
+      "type": "http",
+      "url": "https://forexnewsradar.com/mcp"
+    }
+  }
+}
