@@ -169,6 +169,18 @@ All paid passes are **fixed-term one-time purchases** via Apple Pay, Google Pay,
 | **Single Pair Pass** | Any 1 pair (e.g. `XAUUSD` or `USDJPY`) | `240 req/min` | `240 req/min` | **$9** / 30d · **$24** / 90d · **$79** / 365d |
 | **All 18 Pairs Pass** | All 18 FX, Gold & Silver pairs | `240 req/min` | `240 req/min` | **$29** / 30d · **$69** / 90d · **$199** / 365d |
 
+
+### Autonomous Agent Pay-Per-Call (`x402` on Base USDC)
+
+Autonomous AI agents with an EVM wallet can also pay per request on Base mainnet (`eip155:8453`, USDC, zero signup, zero API key) using the open HTTP `402` (`x402 v2`) protocol:
+
+- **Discovery & Spec:** [`/.well-known/x402`](https://forexnewsradar.com/.well-known/x402) · [`/openapi.json`](https://forexnewsradar.com/openapi.json) (BaseScan EIP-191 verified `ownershipProofs`) · [`/llms.txt`](https://forexnewsradar.com/llms.txt)
+- **Single-Pair Gate & Telemetry (`$0.01` USDC; `EUR/USD` free):** `GET /api/x402/gate?symbol=XAUUSD` · `GET /api/x402/pairs?symbol=XAUUSD`
+- **Full 18-Pair Board & Macro Feed (`$0.03` USDC):** `GET /api/x402/board` · `GET /api/x402/feed`
+- **Live x402 Storefronts:** [x402scan](https://www.x402scan.com/server/ceb3b9ab-8505-4d49-a773-8b3ac6ca28fb) · [Poncho](https://tryponcho.com/m/forexnewsradar.com)
+
+*(For >30 calls/day, the 7-day no-card free trial or flat fixed-term `FNR_API_KEY` passes above remain significantly more cost-effective.)*
+
 ---
 
 ## Security, Audits & Verification
