@@ -11,6 +11,8 @@
 [![Transport Streamable HTTP](https://img.shields.io/badge/Transport-Streamable_HTTP-100F0D)](https://forexnewsradar.com/.well-known/mcp.json)
 [![Tools 5 Read-Only](https://img.shields.io/badge/Tools-5_Read--Only-100F0D)](#tools-resources--prompts)
 [![Uptime Status](https://img.shields.io/badge/Status-Public_Uptime-1F6B43)](https://status.forexnewsradar.com)
+[![Security: A — Skills Directory](https://www.skillsdirectory.com/api/skills/forexnewsradar-forexnewsradar-macro-gate/badge)](https://www.skillsdirectory.com/skills/forexnewsradar-forexnewsradar-macro-gate)
+[![Context7 Benchmark 92.2](https://img.shields.io/badge/Context7_Docs-92.2_Benchmark-1F6B43)](https://context7.com/forexnewsradar/forexnewsradar-mcp)
 
 **ForexNewsRadar MCP (`https://forexnewsradar.com/mcp`)** is a stateless, read-only Streamable HTTP server that gives AI trading agents, coding assistants, and execution bots **post-release `BUY`, `SELL`, or `STAY OUT` macro verdicts** and **prop-firm `VETO` shields** across Gold (`XAU/USD`), Silver (`XAG/USD`), and 16 FX pairs.
 
@@ -40,6 +42,12 @@ No local Node, Python, or Docker runtime is required. Connect directly over remo
 
 ```bash
 npx add-mcp 'https://forexnewsradar.com/mcp'
+```
+
+### Agent Skill (`skills.sh` & Skills Directory Grade A 100/100)
+
+```bash
+npx skills add ForexNewsRadar/forexnewsradar-mcp
 ```
 
 ### 1-Click Agent Plugin Bundles (MCP + Pre-Trade Skill)
